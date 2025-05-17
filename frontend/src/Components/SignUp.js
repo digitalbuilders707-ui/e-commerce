@@ -4,10 +4,10 @@ export default function Register() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-    const [user, setUser] = useState("")
+    const [role, setRole] = useState("")
     const [alertState, setAlertState] = useState([])
     const verify = async () => {
-        if (name === "" || email === "" || password === "" || user === "")
+        if (name === "" || email === "" || password === "" || role === "")
             setAlertState(["Error", "Please fill up the details properly"])
         else if (!email.includes("@") || !email.includes(".com"))
             setAlertState(["Error", "Please enter a valid email"])
@@ -22,13 +22,14 @@ export default function Register() {
                 body: JSON.stringify({
                     name: name,
                     email: email,
-                    user: user,
+                    role: role,
                     password: password
                 })
             }).then((res) => {
                 return res.json()
             }).then((data) => {
-                setAlertState(data.message)
+                setAlertState(["Success", "You have signed up successfully"])
+                localStorage.setItem("token", data.token)
             }).catch((err) => {
                 setAlertState(["Error", "An error occured while signing you up. Please try again later."])
                 console.log(err)
@@ -45,7 +46,7 @@ export default function Register() {
             <input type="password" value={password} placeholder="Enter your password" onChange={(e) => setPassword(e.target.value)} />
             <br /><br />
             <p>Select as whom shall we register you:</p>
-            <select value={user} onChange={(e) => setUser(e.target.value)}>
+            <select value={role} onChange={(e) => setRole(e.target.value)}>
                 <option></option>
                 <option>Consumer</option>
                 <option>Retailer</option>
